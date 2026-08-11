@@ -10,7 +10,7 @@ Official Python SDK for SonexLabs.
 ## Installation
 
 ```bash
-pip install sonex
+pip install sonexlabs
 ```
 
 ## Quick Start
