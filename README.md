@@ -23,7 +23,7 @@ client = Sonex(api_key="YOUR_API_KEY")
 
 Keep your API key in an environment variable rather than hard-coding it in source code.
 
-### Text-to-Speech
+## Text-to-Speech
 
 Only `text` is required. `voice_id`, `language`, `speed`, and `output_format` are optional.
 
@@ -35,6 +35,14 @@ audio = client.speech.create(
 with open("output.wav", "wb") as f:
     f.write(audio)
 ```
+
+`language` defaults to `"auto"`, `speed` defaults to `1.0`, and `output_format` defaults to `"wav"`.
+
+Supported output formats:
+
+* `wav`
+* `mp3`
+* `ogg`
 
 ### Using a Specific Voice
 
@@ -52,16 +60,14 @@ Then use the returned voice ID:
 ```python
 audio = client.speech.create(
     text="Hello from Sonex",
-    voice_id="72ly9crx9v",
+    voice_id="VOICE_ID",
 )
 
 with open("output.wav", "wb") as f:
     f.write(audio)
 ```
 
-`language` defaults to `"auto"`, `speed` defaults to `1.0`, and `output_format` defaults to `"wav"`. Supported output formats are `wav`, `mp3`, and `ogg`.
-
-## Streaming
+### Streaming
 
 Stream audio as it is generated:
 
@@ -89,7 +95,7 @@ for voice in voices:
 ### Get a Voice
 
 ```python
-voice = client.voices.get("72ly9crx9v")
+voice = client.voices.get("VOICE_ID")
 
 print(voice.name)
 print(voice.language)
@@ -126,7 +132,7 @@ The reference audio should contain at least 10 seconds of clean audio with one s
 ### Delete a Voice
 
 ```python
-client.voices.delete("v_xyz789")
+client.voices.delete("VOICE_ID")
 ```
 
 ## Billing
@@ -220,9 +226,8 @@ The distribution files are generated in the `dist/` directory.
 
 For the complete SonexLabs API documentation, see:
 
-https://docs.sonexlabs.com/quickstart
-
-https://docs.sonexlabs.com/api-reference
+* [SonexLabs Quickstart](https://docs.sonexlabs.com/quickstart)
+* [SonexLabs API Reference](https://docs.sonexlabs.com/api-reference)
 
 ## License
 
