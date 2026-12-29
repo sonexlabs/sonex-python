@@ -4,6 +4,7 @@ from .billing import Billing
 from .client import SonexClient
 from .speech import Speech
 from .voices import Voices
+from .stt import STT
 from .chat import Chat
 
 
@@ -26,6 +27,7 @@ class Sonex(SonexClient):
         self.speech = Speech(self)
         self.voices = Voices(self)
         self.billing = Billing(self)
+        self.stt = STT(self)
         self.chat = Chat(self)
 
 
