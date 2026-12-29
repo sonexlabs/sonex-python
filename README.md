@@ -81,6 +81,40 @@ with open("output.wav", "wb") as f:
 
 Streaming audio is always returned as chunked WAV. `output_format` is not accepted for streaming.
 
+## Speech-to-Text
+
+Transcribe WAV audio recordings into text using the SonexLabs
+Valmiki speech recognition model.
+
+```python
+response = client.stt.transcribe(
+    file="recording.wav",
+)
+
+print(response.json())
+```
+
+
+### Transcription Details
+
+The response includes the transcribed text, audio duration,
+model name, request ID, and billed seconds.
+
+```python
+result = response.json()
+
+print(result["text"])
+print(result["duration_seconds"])
+print(result["model"])
+print(result["request_id"])
+print(result["seconds_billed"])
+```
+
+The `file` parameter accepts a local file path as a string
+or a `pathlib.Path` object.
+
+The audio file must be in WAV format.
+
 ## Voices
 
 ### List Voices
