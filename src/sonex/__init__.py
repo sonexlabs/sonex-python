@@ -5,6 +5,8 @@ from .client import SonexClient
 from .speech import Speech
 from .voices import Voices
 from .stt import STT
+from .chat import Chat
+
 
 class Sonex(SonexClient):
     """Official Python SDK for SonexLabs."""
@@ -26,6 +28,7 @@ class Sonex(SonexClient):
         self.voices = Voices(self)
         self.billing = Billing(self)
         self.stt = STT(self)
+        self.chat = Chat(self)
 
 
 __all__ = [

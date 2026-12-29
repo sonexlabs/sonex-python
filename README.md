@@ -81,6 +81,7 @@ with open("output.wav", "wb") as f:
 
 Streaming audio is always returned as chunked WAV. `output_format` is not accepted for streaming.
 
+
 ## Speech-to-Text
 
 Transcribe WAV audio recordings into text using the SonexLabs
@@ -89,11 +90,25 @@ Valmiki speech recognition model.
 ```python
 response = client.stt.transcribe(
     file="recording.wav",
+
+## Chat Completions
+
+Generate conversational responses using the SonexLabs Vyas language model.
+
+```python
+response = client.chat.completions.create(
+    model="vyas",
+    messages=[
+        {
+            "role": "user",
+            "content": "Name three Indian rivers in one line.",
+        }
+    ],
+    max_tokens=60,
 )
 
 print(response.json())
 ```
-
 
 ### Transcription Details
 
